@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>De Guido para Emilly ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+        :root {
+            --bg-color: #1a0a24;
+            --primary-color: #ff8acb;
+            --secondary-color: #a78cff;
+            --accent-color: #ffde59;
+            --text-color: #f0f0f0;
+            --shadow-color: rgba(255, 138, 203, 0.8);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--bg-color), #301a4a);
+            color: var(--text-color);
+            overflow-x: hidden; /* Previne scroll horizontal */
+            perspective: 1000px;
+            /* Impede a seleção de texto */
+            -webkit-user-select: none; /* Safari */
+            -ms-user-select: none; /* IE 10+ */
+            user-select: none; 
+        }
+
+        .game-container {
+            width: 95%;
+            max-width: 500px;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            text-align: center;
+        }
+
+        .scene {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .scene.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1, h2 {
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 2rem;
+        }
+
+        p.instruction {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            opacity: 0.7;
+            margin-top: -10px;
+            max-width: 300px;
+        }
+
+        .message-box {
+            min-height: 50px;
+            font-size: 1.1rem;
+            color: var(--accent-color);
+            font-weight: bold;
+            transition: opacity 0.5s;
+        }
+
+        .next-button {
+            display: none;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px var(--shadow-color);
+        }
+        
+        .next-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 25px var(--shadow-color);
+        }
+
+        /* --- Jogo 1: Flores --- */
+        #flower-pot {
+            font-size: 5rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        #flower-pot:hover {
+            transform: scale(1.1);
+        }
+        #flower-garden {
+            font-size: 2.5rem;
+            height: 60px;
+        }
+        .flower {
+            display: inline-block;
+            animation: grow 0.5s ease-out;
+        }
+        @keyframes grow {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        /* --- Jogo 2: Estrelas --- */
+        #star-game-area {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: none; /* Esconde o cursor do mouse na área do jogo */
+        }
+        #moon {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 4rem;
+            color: #f0f0d8;
+        }
+        #moon-name {
+            position: absolute;
+            top: 45px;
+            right: 25px;
+            font-size: 0.8rem;
+            color: var(--bg-color);
+            font-weight: bold;
+            transform: rotate(-20deg);
+        }
+        .star {
+            position: absolute;
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            pointer-events: none; /* Estrelas não são clicáveis */
+        }
+        #star-collector {
+            position: absolute;
+            bottom: 10px;
+            font-size: 2.5rem;
+            /* transition: left 0.1s linear; */
+        }
+        .star, #moon, .shining {
+             text-shadow: 0 0 8px var(--accent-color), 0 0 16px var(--accent-color), 0 0 24px var(--accent-color);
+        }
+        /* O .shining ainda existe aqui, mas não será mais aplicado na chave */
+
+        @keyframes sparkle {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+
+        /* --- Jogo 3: Cartas --- */
+        #letter-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+        .letter {
+            font-size: 3.5rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+            position: relative;
+        }
+        .letter:hover {
+            transform: scale(1.2);
+        }
+        .letter.opened {
+            transform: scale(0.9);
+            filter: grayscale(80%);
+            cursor: default;
+        }
+        #letter-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+        #modal-content {
+            background: var(--bg-color);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid var(--primary-color);
+            max-width: 80%;
+            font-size: 1.2rem;
+            box-shadow: 0 0 20px var(--shadow-color);
+        }
+
+        /* --- Jogo 4: Juntos --- */
+        #sentence-builder {
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            min-height: 50px;
+            width: 100%;
+            border: 1px dashed var(--secondary-color);
+            margin-bottom: 20px;
+        }
+        #word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        .word {
+            background: rgba(255,255,255,0.1);
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .word:hover {
+            background: var(--primary-color);
+            color: var(--bg-color);
+        }
+        .word.used {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        /* --- Jogo 5: Presente --- */
+        #object-field {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 10px;
+            padding: 10px;
+        }
+        .object {
+            position: absolute;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .object:hover {
+            transform: scale(1.2);
+        }
+        #treasure-chest {
+            font-size: 5rem;
+        }
+
+        /* --- Tela Final --- */
+        #final-message {
+            font-size: 1.3rem;
+            padding: 20px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        #final-from {
+            display: block;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        #restart-button {
+             background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px var(--shadow-color);
+            margin-top: 20px;
+        }
+        #restart-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 25px var(--shadow-color);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        
+        <div id="intro" class="scene active">
+            <h1>Para Emilly,</h1>
+            <p>Queria te fazer algo diferente e bonitinho rsrs. Espero que goste. ❤️</p>
+            <button class="next-button" style="display: block;" onclick="startGame()">Abrir carta</button>
+        </div>
+
+        <div id="game1" class="scene">
+            <h2>🌷 Flores para a minha flor</h2>
+            <div id="flower-garden"></div>
+            <div id="flower-pot" onclick="growFlower()">🪴</div>
+            <p class="instruction">Clique no vaso para cuidar do nosso jardim.</p>
+            <div class="message-box" id="flower-message"></div>
+            <button class="next-button" id="btn-game1" onclick="showScene('game2')">Calma fia tem mais '-'</button>
+        </div>
+
+        <div id="game2" class="scene">
+            <h2>🌙 We shall greet the morning together</h2>
+            <div id="star-game-area">
+                <div id="moon">🌕</div>
+                <div id="star-collector">🧺</div>
+                </div>
+            <p class="instruction">Mova a cesta para coletar as estrelas cadentes.</p>
+            <div class="message-box" id="star-message"></div>
+            <button class="next-button" id="btn-game2" onclick="showScene('game3')">Clica aqui ó</button>
+        </div>
+
+        <div id="game3" class="scene">
+            <h2>💌 Um pouco do que sinto</h2>
+            <div id="letter-grid">
+                <div class="letter" onclick="openLetter(this, 'Mal posso esperar para te abraçar novamente.')">❤️</div>
+                <div class="letter" onclick="openLetter(this, 'Eu amo o seu jeitinho e a forma que você me olha.')">❤️</div>
+                <div class="letter" onclick="openLetter(this, 'Sua voz e o jeito que você fala é como uma doce música.')">❤️</div>
+                <div class="letter" onclick="openLetter(this, 'Você é a minha eterna princesinha.')">❤️</div>
+                <div class="letter" onclick="openLetter(this, 'Obrigado por fazer parte da minha vida.')">❤️</div>
+            </div>
+            <p class="instruction">Clique nos corações para ler uma mensagem.</p>
+            <div id="letter-modal" onclick="this.style.display='none'">
+                <div id="modal-content"></div>
+            </div>
+            <button class="next-button" id="btn-game3" onclick="showScene('game4')">não vaisss ainda</button>
+        </div>
+
+        <div id="game4" class="scene">
+            <h2>☀️ Baby, eu não quero outro alguém</h2>
+            <div id="sentence-builder"></div>
+            <div id="word-bank"></div>
+            <p class="instruction">Forme a frase clicando nas palavras na ordem certa.</p>
+            <div class="message-box" id="sentence-message"></div>
+            <button class="next-button" id="btn-game4" onclick="showScene('game5')">falta pouco</button>
+        </div>
+
+        <div id="game5" class="scene">
+            <h2>🎁 Meu pequeno presente</h2>
+            <div id="treasure-chest">📦</div>
+            <div id="object-field">
+                 </div>
+            <p class="instruction">Encontre a chave que abre meu coração.</p>
+            <button class="next-button" id="btn-game5" onclick="showScene('final')">Abrir</button>
+        </div>
+
+        <div id="final" class="scene">
+            <h2>Para a minha princesinha</h2>
+            <div id="final-message">
+                <span id="final-from">De Guido para Emilly —</span>
+                Você é a minha Ravena. Tenho o prazer de te ter ao meu lado agora e sempre. ❤️
+            </div>
+            <button id="restart-button" onclick="location.reload()">💞 Fechar carta</button>
+        </div>
+
+    </div>
+
+    <script>
+        let currentScene = 'intro';
+
+        function showScene(sceneId) {
+            document.getElementById(currentScene).classList.remove('active');
+            document.getElementById(sceneId).classList.add('active');
+            currentScene = sceneId;
+            
+            if (sceneId === 'game2') initStarGame();
+            if (sceneId === 'game4') initSentenceGame();
+            if (sceneId === 'game5') initGiftGame();
+        }
+
+        function startGame() {
+            showScene('game1');
+        }
+
+        // --- LÓGICA JOGO 1: FLORES ---
+        let flowersGrown = 0;
+        const flowerPhrases = [
+            "Você plantou a semente do amor em mim.",
+            "Amo tanto suas pétalas, quanto seus espinhos.",
+            "Não consigo esquecer seu perfume.",
+            "O vento faz... eu lembrar você.",
+            "Ai que saudades de um beija-flor..."
+        ];
+        const flowerMessageEl = document.getElementById('flower-message');
+        const flowerGardenEl = document.getElementById('flower-garden');
+        
+        function growFlower() {
+            if (flowersGrown < 5) {
+                const flowers = ['🌷', '🌹', '🌸', '🌻', '🌺'];
+                const newFlower = document.createElement('span');
+                newFlower.classList.add('flower');
+                newFlower.textContent = flowers[flowersGrown];
+                flowerGardenEl.appendChild(newFlower);
+
+                flowerMessageEl.textContent = flowerPhrases[flowersGrown];
+                flowersGrown++;
+            } 
+            else if (flowersGrown === 5) { 
+                setTimeout(() => {
+                    flowerMessageEl.style.fontSize = "1rem";
+                    flowerMessageEl.textContent = "“Foi o tempo que dedicaste à tua rosa que a fez tão importante.” - O Pequeno Príncipe";
+                    document.getElementById('btn-game1').style.display = 'block';
+                }, 500);
+                
+                flowersGrown++; 
+            }
+        }
+
+        // --- LÓGICA JOGO 2: ESTRELAS (CORRIGIDO) ---
+        const starGameArea = document.getElementById('star-game-area');
+        const starMessageEl = document.getElementById('star-message');
+        const totalStarsToCollect = 7;
+        let starsCollected = 0;
+        let starElements = [];
+        let game2AnimationId;
+        let handleMouseMove, handleTouchMove;
+        
+        let collectorX = 0, targetX = 0;
+        const smoothing = 0.12;
+        
+        function initStarGame() {
+            // *** MUDANÇA AQUI: Removido o 'moon-name' ***
+            starGameArea.innerHTML = `
+                <div id="moon">🌕</div>
+                <div id="star-collector">🧺</div>
+            `;
+            starGameArea.style.cursor = 'none';
+            const newCollector = document.getElementById('star-collector');
+            starsCollected = 0;
+            starElements = [];
+            starMessageEl.textContent = `Estrelas coletadas: 0 / ${totalStarsToCollect}`;
+
+            const areaRect = starGameArea.getBoundingClientRect();
+            collectorX = (areaRect.width - newCollector.getBoundingClientRect().width) / 2;
+            targetX = collectorX;
+            newCollector.style.left = `${collectorX}px`;
+
+            const numStarsFalling = 5;
+            for (let i = 0; i < numStarsFalling; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                star.innerHTML = '⭐';
+                resetStar(star, i, numStarsFalling);
+                starGameArea.appendChild(star);
+                starElements.push({ element: star, speed: Math.random() * 2 + 1 });
+            }
+            
+            const moveCollector = (x) => {
+                const areaRect = starGameArea.getBoundingClientRect();
+                const collectorRect = newCollector.getBoundingClientRect();
+                let newX = x - areaRect.left - (collectorRect.width / 2);
+                
+                if (newX < 0) newX = 0;
+                if (newX > areaRect.width - collectorRect.width) newX = areaRect.width - collectorRect.width;
+                
+                targetX = newX;
+            };
+
+            handleMouseMove = (e) => moveCollector(e.clientX);
+            handleTouchMove = (e) => {
+                e.preventDefault();
+                moveCollector(e.touches[0].clientX);
+            };
+
+            starGameArea.addEventListener('mousemove', handleMouseMove);
+            starGameArea.addEventListener('touchmove', handleTouchMove, { passive: false });
+
+            if (game2AnimationId) cancelAnimationFrame(game2AnimationId);
+            gameLoop();
+        }
+
+        function resetStar(star, index, totalStars) {
+            star.style.top = `${Math.random() * -100 - 20}px`;
+            const columnWidth = 100 / totalStars;
+            const randomOffset = Math.random() * (columnWidth - 10);
+            star.style.left = `${(index * columnWidth) + randomOffset}%`;
+        }
+
+        function gameLoop() {
+            const collector = document.getElementById('star-collector');
+            if (!collector) return;
+
+            let newX = collectorX + (targetX - collectorX) * smoothing;
+            
+            if (Math.abs(targetX - newX) > 0.5) {
+                collector.style.left = `${newX}px`;
+                collectorX = newX;
+            } else {
+                collector.style.left = `${targetX}px`;
+                collectorX = targetX;
+            }
+
+            const collectorRect = collector.getBoundingClientRect();
+            const gameAreaRect = starGameArea.getBoundingClientRect();
+
+            starElements.forEach((starObj, index) => {
+                const star = starObj.element;
+                let top = star.offsetTop + starObj.speed;
+                star.style.top = `${top}px`;
+
+                const starRect = star.getBoundingClientRect();
+                if (
+                    starRect.bottom > collectorRect.top &&
+                    starRect.right > collectorRect.left &&
+                    starRect.left < collectorRect.right &&
+                    starRect.top < collectorRect.bottom
+                ) {
+                    starsCollected++;
+                    starMessageEl.textContent = `Estrelas coletadas: ${starsCollected} / ${totalStarsToCollect}`;
+                    resetStar(star, index, starElements.length);
+                    if (starsCollected >= totalStarsToCollect) {
+                         endStarGame();
+                         return;
+                    }
+                }
+
+                if (star.offsetTop > gameAreaRect.height) {
+                    resetStar(star, index, starElements.length);
+                }
+            });
+
+            if (starsCollected < totalStarsToCollect) {
+                game2AnimationId = requestAnimationFrame(gameLoop);
+            }
+        }
+        
+        function endStarGame() {
+             cancelAnimationFrame(game2AnimationId);
+             starGameArea.removeEventListener('mousemove', handleMouseMove);
+             starGameArea.removeEventListener('touchmove', handleTouchMove);
+             starGameArea.style.cursor = 'default';
+
+             setTimeout(() => {
+                starMessageEl.style.fontSize = "1rem";
+                starMessageEl.textContent = "“E quando olhares para o céu à noite, pensando nas estrelas, lembra-te de mim” - O Pequeno Príncipe";
+                document.getElementById('btn-game2').style.display = 'block';
+            }, 500);
+        }
+
+        // --- LÓGICA JOGO 3: CARTAS ---
+        let lettersOpened = 0;
+        const totalLetters = 5;
+
+        function openLetter(letterElement, message) {
+            if (letterElement.classList.contains('opened')) return;
+
+            document.getElementById('modal-content').textContent = message;
+            document.getElementById('letter-modal').style.display = 'flex';
+            letterElement.classList.add('opened');
+            lettersOpened++;
+
+            if (lettersOpened === totalLetters) {
+                document.getElementById('btn-game3').style.display = 'block';
+            }
+        }
+
+        // --- LÓGICA JOGO 4: JUNTOS ---
+        const correctSentence = ["Você", "é", "a", "minha", "pessoa", "favorita"];
+        let builtSentence = [];
+        const sentenceBuilderEl = document.getElementById('sentence-builder');
+        const wordBankEl = document.getElementById('word-bank');
+
+        function initSentenceGame() {
+            const shuffledWords = [...correctSentence].sort(() => Math.random() - 0.5);
+            wordBankEl.innerHTML = '';
+            builtSentence = [];
+            sentenceBuilderEl.textContent = '';
+            shuffledWords.forEach(word => {
+                const wordEl = document.createElement('div');
+                wordEl.classList.add('word');
+                wordEl.textContent = word;
+                wordEl.onclick = () => selectWord(wordEl, word);
+                wordBankEl.appendChild(wordEl);
+            });
+        }
+        
+        function selectWord(wordEl, word) {
+            if (wordEl.classList.contains('used')) return;
+
+            if (word === correctSentence[builtSentence.length]) {
+                builtSentence.push(word);
+                wordEl.classList.add('used');
+                sentenceBuilderEl.textContent = builtSentence.join(' ') + '...';
+
+                if(builtSentence.length === correctSentence.length) {
+                    sentenceBuilderEl.textContent = builtSentence.join(' ') + ' ❤️';
+                    document.getElementById('sentence-message').textContent = "Eu li amuuuuu";
+                    document.getElementById('btn-game4').style.display = 'block';
+                }
+            } else {
+                wordEl.style.animation = 'shake 0.5s';
+                setTimeout(() => wordEl.style.animation = '', 500);
+            }
+        }
+
+        // --- LÓGICA JOGO 5: PRESENTE (CORRIGIDO) ---
+        const objectField = document.getElementById('object-field');
+        
+        function initGiftGame() {
+            objectField.innerHTML = '';
+            const objects = ['🌹', '🎮', '💍', '🧸', '🔑', '🎹', '🎸', '🎨'];
+            
+            // *** MUDANÇA 1: Escolhe uma "chave" aleatória da lista ***
+            const randomKey = objects[Math.floor(Math.random() * objects.length)];
+
+            const shuffledObjects = objects.sort(() => Math.random() - 0.5);
+            
+            const placedObjects = [];
+            const minDistance = 60;
+            const padding = 15;
+            const maxAttempts = 50;
+
+            shuffledObjects.forEach(obj => {
+                let validPosition = false;
+                let newX, newY;
+                let attempts = 0;
+
+                while (!validPosition && attempts < maxAttempts) {
+                    attempts++;
+                    const fieldRect = objectField.getBoundingClientRect();
+                    newX = Math.random() * (fieldRect.width - minDistance) + padding;
+                    newY = Math.random() * (fieldRect.height - minDistance) + padding;
+                    
+                    let hasOverlap = false;
+                    for (const placed of placedObjects) {
+                        const distance = Math.sqrt(Math.pow(placed.x - newX, 2) + Math.pow(placed.y - newY, 2));
+                        if (distance < minDistance) {
+                            hasOverlap = true;
+                            break;
+                        }
+                    }
+
+                    if (!hasOverlap) {
+                        validPosition = true;
+                    }
+                }
+                
+                placedObjects.push({ x: newX, y: newY });
+
+                const objEl = document.createElement('div');
+                objEl.classList.add('object');
+                objEl.textContent = obj;
+                objEl.style.top = `${newY}px`;
+                objEl.style.left = `${newX}px`;
+
+                // *** MUDANÇA 2 & 3: Verifica o 'randomKey' e remove o 'shining' ***
+                if (obj === randomKey) {
+                    objEl.onclick = findKey;
+                    // objEl.classList.add('shining'); // Linha removida
+                }
+                objectField.appendChild(objEl);
+            });
+        }
+
+        function findKey() {
+            const chest = document.getElementById('treasure-chest');
+            chest.textContent = '🎁';
+            chest.style.animation = 'grow 0.5s';
+            objectField.innerHTML = "<p>Você encontrou a chave do meu coração!</p>";
+            setTimeout(() => {
+                 showScene('final');
+            }, 1500);
+        }
+
+    </script>
+</body>
+</html>
